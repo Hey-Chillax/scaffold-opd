@@ -26,6 +26,10 @@ The pipeline runs five steps and evaluates the student after each training stage
    with outcome-reward GRPO.
 
 Every stage can also run on its own, for example Scaffold-OPD, standard OPD or GRPO directly from the base model.
+Skipping SFT worked best in the reported runs: Scaffold-OPD from the base model, followed by the same GRPO on
+failures, raised the four-benchmark average from 25.4 to 49.7, against 46.6 for the full pipeline, with about two
+thirds of its GPU-hours. To run it, train Scaffold-OPD from the base model, build the failure set from its rollouts
+and the teacher's verdicts with `pipeline/build_hard_set.py`, and run `METHOD=grpo` from its checkpoint.
 
 <p align="center">
   <img src="docs/figures/opd-pipeline.png" width="100%" alt="Scaffold-OPD pipeline: teacher solutions, rejection sampling, SFT, Scaffold-OPD and GRPO on failures, with the four-benchmark average after each training stage">
